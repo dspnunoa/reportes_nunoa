@@ -61,6 +61,8 @@ def fcanalingreso(valor):
         return 'INTERNO'
     elif valor == 'Radial ':
         return 'INTERNO'
+    elif valor == 'Radial':
+        return 'INTERNO'
     elif valor == 'VIA RADIAL':
         return 'INTERNO'
     elif valor == 'RADIAL':
