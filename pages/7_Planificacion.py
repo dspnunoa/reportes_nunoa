@@ -371,6 +371,7 @@ col2.metric("🟢 Zonas con disminución", int((df_focos['Estado'] == 'Mejora').
 col3.metric("⚪ Zonas estables", int((df_focos['Estado'] == 'Estable').sum()))
 
 st.caption(f"Rojo: aumento ≥ +{CAMBIO_MIN:.0%} · Verde: dismunución ≤ −{CAMBIO_MIN:.0%} · Gris: estable")
+st.caption(f"Procedimientos analizados: {tipos_procedimiento}")
 
 m = folium.Map(location=[LAT_REF, LON_REF], zoom_start=14)
 c118 = [[-33.449669,-70.600419], [-33.448523,-70.593123], [-33.44795,-70.571537], [-33.453465,-70.570679], [-33.458979,-70.572309], [-33.454503,-70.580034], [-33.454718,-70.582824], [-33.455541,-70.586472], [-33.454646,-70.59999], [-33.449669,-70.600419]]
