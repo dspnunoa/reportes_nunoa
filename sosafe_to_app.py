@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 import pandas as pd
 import numpy as np
+import re
 
 ## Aquí va el nombre del archivo a añadir. Se recomienda un nombre breve tipo: infoMESAÑO. Aqui va el nombre sin la extensión (que debe ser siempre csv) ##
 new_file = 'infososafe'
@@ -42,6 +43,7 @@ df["FECHA Y HORA"] = pd.to_datetime(
     format="%d/%m/%Y %H:%M:%S",
     errors="coerce"
 )
+df["FECHA Y HORA"] = df["FECHA Y HORA"].dt.strftime("%Y-%m-%d %H:%M")
 df["CUADRANTE"] = (
     df["Zona"]
     .str.split(",").str[0]
@@ -65,7 +67,7 @@ df["INFORME"] = (
 )
 df["NRO"] = range(1, len(df) + 1)
 df = df.rename(columns=equivalencias)
-df["CALLE"] = df["CALLE"].astype("string").fillna("")
+
 df = df.drop(columns=["ID Usuario", "Fecha y hora de creación", "Fecha y hora atención", "Fecha y hora de cierre", "Fecha de atención", "Hora de atención", "Fecha de cierre", "Hora de cierre", "Vehículo encargado por robo", "Notas del reporte", "Información adicional", "Ver detalle","Latitud", "Correo", "Categoría","Nombre", "Apellido", "Turnos", "Eliminado por", "Fecha y hora de eliminación","Tipo (inicial)","Seguidores", "Equipos","Longitud","Mapa de localización", "Correo del operador", "Calificación", "Mensaje de cierre", "Fecha del evento", "Hora del evento", "Zona", "Repetido"])
 
 
@@ -190,7 +192,7 @@ def ftipo(valor):
     elif valor == 'Disparos arma de fuego':
         return 'Disparos'
     elif valor == 'Emergencia de Seguridad o Violencia intrafamiliar':
-        return 'Homicidio Frustrado'
+        return 'VIF'
     elif valor == 'Robo':
         return 'Hurto'
     elif valor == 'Persona extraviada':
@@ -221,6 +223,10 @@ def ftipo(valor):
         return 'Hurto'
     elif valor == 'Persona en situación de riesgo':
         return 'Actividad sospechosa'
+    elif valor == 'Derrame peligroso':
+        return 'Emanación de gas/ Derrame o Materiales peligrosos'
+    elif valor == 'Motochorros':
+        return 'Motochorros '
     return valor
 df['TIPO DE PROCEDIMIENTO'] = df['TIPO DE PROCEDIMIENTO'].apply(ftipo)
 ## Función categoría
@@ -255,6 +261,54 @@ df["HORA DE TERMINO"] = pd.to_datetime(
     format="%Y-%m-%d %H:%M:%S",
     errors="coerce"
 ).dt.strftime("%H:%M").fillna("")
+## Función calles
+def separar_direccion(direccion):
+
+    if pd.isna(direccion):
+        return "", ""
+
+    # Eliminar información posterior a la primera coma
+    direccion = str(direccion).split(",")[0]
+
+    # Normalizar espacios y guiones
+    direccion = re.sub(r"\s+", " ", direccion).strip()
+    direccion = re.sub(r"[–—]", "-", direccion)
+
+    # Identificar intersecciones
+    if re.search(r"&|\besquina\b", direccion, re.IGNORECASE):
+        return direccion, ""
+
+    # Proteger nombres de calles numeradas
+    if re.fullmatch(
+        r"(pasaje|pje\.?|peatones|peatonal|calle)\s+\d+",
+        direccion,
+        re.IGNORECASE
+    ):
+        return direccion, ""
+
+    # Buscar numeración simple, rangos o S/N
+    coincidencia = re.search(
+        r"\s+(\d+(?:\s*-\s*\d+)?(?:[A-Za-z]|\s+[A-Za-z])?|S/N)$",
+        direccion,
+        re.IGNORECASE
+    )
+
+    if coincidencia:
+        calle = direccion[:coincidencia.start()].strip()
+        numeracion = coincidencia.group(1)
+
+        # Normalizar espacios en rangos
+        numeracion = re.sub(r"\s*-\s*", "-", numeracion)
+
+        return calle, numeracion
+
+    return direccion, ""
+df[["CALLE", "NUMERACIÓN"]] = (
+    df["CALLE"]
+    .apply(separar_direccion)
+    .apply(pd.Series)
+)
+df["CALLE"] = df["CALLE"].astype("string").fillna("")
 
 ## Imprimo los elementos diferentes que hay en un campo en especifico (para corregir errores) ##
 lfinal = ['7X3 delitos violentos', 'Accidente de tránsito (choque/colisión/atropello)', 'Acera en mal estado', 'Actividad sospechosa', 'Agresión', 'Alarma activada', 'Alcantarilla colapsada', 'Amenazas', 'Anegamiento de calle y paso bajo nivel', 'Anegamiento domicilios', 'Apoyo a Bomberos', 'Apoyo a Carabineros', 'Apoyo a SAMU', 'Artefacto explosivo o paquete sospechoso', 'Botar chicle, colillas o desechos en la vía pública', 'Cables a baja altura / Cables cortados', 'Caida de arbol', 'Carpa o Ruco en BNUP', 'Circuito y luminarias dañadas', 'Comercio ambulante Ilegal', 'Consumo de alcohol en vía pública', 'Consumo de drogas', 'Control de Transito', 'Corte energía eléctrica', 'Corte suministro de agua potable', 'Daños propiedad privada', 'Daños propiedad pública', 'Delito sexual', 'Desganche arbolado', 'Detención ciudadana', 'Detenidos', 'Disparos', 'Disturbios', 'Ebriedad', 'Emanación de gas/ Derrame o Materiales peligrosos', 
@@ -268,13 +322,13 @@ print('PROCEDIMIENTOS MAL ENCONTRADOS')
 for element in lprod:
     if element not in lfinal:
         print(str(element)+'.')
-
+print('---')
 
 ## Correr esto para un chequeo exhaustivo ##
 # print('XXXX ENCONTRADOS:')
 # print(list(df['TIPO DE PROCEDIMIENTO'].unique()))
-
-
+# calles = df[["CALLE","NUMERACIÓN"]]
+# calles.to_csv("fixcalles.csv", index=False, sep=';')
 ## Guardo y creo nuevo .csv ##
-print(df.dtypes)
-df.to_csv('fixsosafe.csv', index=False,sep=';')
+#print(df.dtypes)
+df.to_csv('infoaddP.csv', index=False,sep=';')

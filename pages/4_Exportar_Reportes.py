@@ -139,6 +139,8 @@ if categoria:
 if tipo:
     df = df[df['TIPO DE PROCEDIMIENTO'].isin(tipo)]
 if calle:
+    columnas_texto = ["CALLE", "CALLE QUE INTERSECTA"]
+    df[columnas_texto] = df[columnas_texto].astype("string")
     df = df[df['CALLE'].str.contains(calle, case=False, na=False) | df['CALLE QUE INTERSECTA'].str.contains(calle, case=False, na=False)]
 if palabra:
     df = df[df['INFORME'].str.contains(palabra, case=False, na=False) | df['DESCRIPCION DEL PROCEDIMIENTO (DETALLES RELEVANTES)'].str.contains(palabra, case=False, na=False)]

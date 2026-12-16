@@ -161,6 +161,8 @@ if finicio:
 if ffinal:
     df_filtrado = df_filtrado[df_filtrado['FECHA Y HORA'].dt.date <= ffinal]
 if calle:
+    columnas_texto = ["CALLE", "CALLE QUE INTERSECTA"]
+    df_filtrado[columnas_texto] = df_filtrado[columnas_texto].astype("string")
     df_filtrado = df_filtrado[df_filtrado['CALLE'].str.contains(calle, case=False, na=False) | df_filtrado['CALLE QUE INTERSECTA'].str.contains(calle, case=False, na=False)]
 if numeracion:
     df_filtrado = df_filtrado[df_filtrado['NUMERACIÓN'].str.contains(numeracion, case=False, na=False)]
