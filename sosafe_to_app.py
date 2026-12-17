@@ -57,13 +57,11 @@ df["COORDENADAS"] = (
     df["Longitud"].astype("string").str.replace(",", ".", regex=False)
 ).fillna("")
 df["NOMBRE DE RECURRENTE"] = (
-    df["Nombre"].astype("string") + " " +
-    df["Apellido"].astype("string")
+    df["Nombre"].astype("string").fillna("") + " " +
+    df["Apellido"].astype("string").fillna("")
 )
 df["INFORME"] = (
-    df["Notas del reporte"] + " | " +
-    df["Información adicional"] + " | " +
-    df["Ver detalle"]
+    df["Notas del reporte"].astype("string").fillna("") + " | " + df["Información adicional"].astype("string").fillna("")
 )
 df["NRO"] = range(1, len(df) + 1)
 df = df.rename(columns=equivalencias)

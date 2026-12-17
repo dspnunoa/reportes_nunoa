@@ -1,4 +1,5 @@
 .streamlit
+csv_exportados
 __pycache__
 2023_2024.csv
 calles.csv
