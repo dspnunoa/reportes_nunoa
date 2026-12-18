@@ -11,7 +11,7 @@ for nombre, df in hojas.items():
     )
 
 
-## Exporto todas las hojas del archivo "hojas" .xlsx a archivos .csv
+# Exporto todas las hojas del archivo "hojas" .xlsx a archivos .csv
 # os.makedirs("csv_exportados", exist_ok=True)
 # for nombre, df in hojas.items():
 #     df.to_csv(
@@ -20,8 +20,8 @@ for nombre, df in hojas.items():
 #         index=False,
 #         encoding="utf-8-sig"
 #     )
-
 #     print(f"Exportado: {nombre}.csv")
+
 for nombre, df in hojas.items():
     print(f"\nHOJA: {nombre}")
     print(f"Registros: {len(df)}")
