@@ -1,7 +1,8 @@
 import pandas as pd
 
-## CONCATENAR DOS CSV EN UNO ##
-# Aquí crea las variables de los archivos que quieras unir ##
+#### Esta parte se usa en ambos casos. Para planilla excel, primero ejecutar la parte de abajo y luego esta. ####
+#### CONCATENAR DOS CSV EN UNO ####
+#### Aquí crea las variables de los archivos que quieras unir ####
 # file1 = 'info.csv'
 # file2 = 'infoaddP.csv'
 
@@ -20,7 +21,10 @@ import pandas as pd
 # # Guardas el .csv con la información unificada ##
 # result.to_csv('infop.csv', index=False,sep=';')
 
-## AGREGAR COORDENADAS A ARCHIVO SIN COORDENADAS ##
+# --------------------------------------------------------------------------------------------------------- #
+
+#### Esta parte sólo es necesaria cuando se exporta la información desde la planilla Excel ####
+#### AGREGAR COORDENADAS A ARCHIVO SIN COORDENADAS ####
 # file1 = "infoadd"
 # file2 = "CALLESP"
 

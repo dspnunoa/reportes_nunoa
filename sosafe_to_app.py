@@ -60,13 +60,21 @@ df["NOMBRE DE RECURRENTE"] = (
     df["Nombre"].astype("string").fillna("") + " " +
     df["Apellido"].astype("string").fillna("")
 )
+# df["INFORME"] = (
+#     df["Notas del reporte"].astype("string").fillna("") + " | " + df["Información adicional"].astype("string").fillna("")
+# )
+notas = df["Notas del reporte"].astype("string").fillna("").str.strip()
+
+adicional = df["Información adicional"].astype("string").fillna("").str.strip()
+
 df["INFORME"] = (
-    df["Notas del reporte"].astype("string").fillna("") + " | " + df["Información adicional"].astype("string").fillna("")
+    notas
+    + (" | " + adicional).where((notas != "") & (adicional != ""), adicional)
 )
 df["NRO"] = range(1, len(df) + 1)
 df = df.rename(columns=equivalencias)
 
-df = df.drop(columns=["ID Usuario", "Fecha y hora de creación", "Fecha y hora atención", "Fecha y hora de cierre", "Fecha de atención", "Hora de atención", "Fecha de cierre", "Hora de cierre", "Vehículo encargado por robo", "Notas del reporte", "Información adicional", "Ver detalle","Latitud", "Correo", "Categoría","Nombre", "Apellido", "Turnos", "Eliminado por", "Fecha y hora de eliminación","Tipo (inicial)","Seguidores", "Equipos","Longitud","Mapa de localización", "Correo del operador", "Calificación", "Mensaje de cierre", "Fecha del evento", "Hora del evento", "Zona", "Repetido"])
+df = df.drop(columns=["ID Usuario", "Fecha y hora de creación", "Fecha y hora atención", "Fecha y hora de cierre", "Fecha de atención", "Hora de atención", "Fecha de cierre", "Hora de cierre", "Vehículo encargado por robo", "Notas del reporte", "Información adicional", "Ver detalle","Latitud", "Correo", "Categoría","Nombre", "Apellido", "Turnos", "Eliminado por", "Fecha y hora de eliminación","Tipo (inicial)","Seguidores", "Equipos","Longitud","Mapa de localización", "Correo del operador", "Calificación", "Mensaje de cierre", "Fecha del evento", "Hora del evento", "Zona", "Repetido"], errors="ignore")
 
 
 
