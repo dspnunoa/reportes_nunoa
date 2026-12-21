@@ -1,6 +1,7 @@
 .streamlit
 csv_exportados
 __pycache__
+aux_data.py
 2023_2024.csv
 calles.csv
 etiquetasSOSAFE.xlsx
