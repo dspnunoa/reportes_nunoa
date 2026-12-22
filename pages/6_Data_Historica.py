@@ -275,6 +275,8 @@ sql_datos = text(f"""
         categoria AS "Categoría",
         tipo_de_procedimiento AS "Tipo de Procedimiento",
         descripcion_del_procedimiento AS "Descripción",
+        calle AS "Calle",
+        direccion_procedimiento AS "Dirección",
         cuadrante AS "Cuadrante",
         canal_de_ingreso AS "Canal de Ingreso",
         estado_del_procedimiento AS "Estado del Procedimiento",
