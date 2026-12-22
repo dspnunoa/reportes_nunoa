@@ -225,7 +225,7 @@ st.subheader(f"Resultados: {total:,}")
 #     [50, 100, 250, 500],
 #     index=1
 # )
-tamano_pagina = 250
+tamano_pagina = 10000
 
 total_paginas = max(
     1, (total + tamano_pagina - 1) // tamano_pagina
