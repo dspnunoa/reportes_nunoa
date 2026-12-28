@@ -1,9 +1,9 @@
 import pandas as pd
 
 columna_fecha = "FECHA Y HORA"          # Cambia por el nombre real de la columna de fecha
-columna_cuadrante = "CUADRANTE"
+columna_cuadrante = "CATEGORIA"
 
-df_filtro = pd.read_csv("2526.csv",sep=';',engine='python')
+df_filtro = pd.read_csv("filt.csv",sep=';',engine='python')
 df_completo = pd.read_csv("info.csv",sep=';',engine='python')
 
 # 1. Normalizar fechas
@@ -28,7 +28,7 @@ resultado["_fecha_clave"] = fechas_completas[mascara]
 
 # 3. Prioridad: 0 para 'Nro. 129', 1 para cualquier otro valor
 cuadrante_limpio = resultado[columna_cuadrante].astype(str).str.strip()
-resultado["_prioridad_cuadrante"] = (cuadrante_limpio != "Nro. 131").astype(int)
+resultado["_prioridad_cuadrante"] = (cuadrante_limpio != "Fiscalización").astype(int)
 
 # 4. Ordenar y quedarnos con una fila por fecha
 resultado = (
